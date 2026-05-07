@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Rafi & Clairine</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Montserrat:wght@200;300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --color-beige: #f5f5dc;
+            --color-nude: #e3d5ca;
+            --color-cream: #f8f4f0;
+            --color-gold: #c5a059;
+            --color-gold-dark: #a38245;
+            --color-dark: #3a322b;
+        }
+
+        body.overflow-hidden { overflow: hidden; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--color-cream);
+            color: var(--color-dark);
+            overflow-x: hidden;
+        }
+
+        .font-serif { font-family: 'Cormorant Garamond', serif; }
+        .font-handwriting { font-family: 'Great Vibes', cursive; }
+        
+        /* Mengembalikan Background Pattern Awal */
+        .bg-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l15 30-15 30-15-30z' fill='%238b7355' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .hero-parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .border-cultural {
+            border: 2px solid var(--color-gold);
+            padding: 15px;
+            position: relative;
+        }
+
+        .border-cultural::before {
+            content: '';
+            position: absolute;
+            top: -8px; left: -8px; right: -8px; bottom: -8px;
+            border: 1px solid var(--color-gold);
+            opacity: 0.5;
+        }
+
+        @keyframes rotate-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-rotate { animation: rotate-slow 12s linear infinite; }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: floating 4s ease-in-out infinite; }
+
+        /* Transisi Cover Lebih Halus */
+        #cover {
+            transition: all 1.2s cubic-bezier(0.7, 0, 0.3, 1);
+            visibility: visible;
+        }
+        #cover.opened {
+            opacity: 0;
+            transform: translateY(-100%);
+            visibility: hidden;
+            pointer-events: none; /* MEMASTIKAN GAK MENGHALANGI KLIK */
+        }
+
+        .img-zoom-hover {
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .img-zoom-hover:hover {
+            transform: scale(1.08);
+        }
+
+        .maps-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid var(--color-nude);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--color-gold); border-radius: 10px; }
+    </style>
+</head>
+<body class="overflow-hidden bg-pattern">
+
+    <!-- Audio Player -->
+    <audio id="wedding-audio" loop preload="auto">
+        <source src="https://docs.google.com/uc?export=download&id=11E9sd3opnD0mT1g8FQSGt9JHBvULjtcZ" type="audio/mpeg">
+    </audio>
+    
+    <!-- Floating Music Toggle -->
+    <div class="fixed bottom-8 right-8 z-[60]">
+        <button id="music-toggle" class="bg-white/90 p-4 rounded-full shadow-2xl border border-gold hover:scale-110 transition-all active:scale-90 group">
+            <i data-lucide="music" id="music-icon" class="text-gold w-6 h-6"></i>
+        </button>
+    </div>
+
+    <!-- START: Cover Section (Transition Updated) -->
+    <div id="cover" class="fixed inset-0 z-[100] bg-cream flex flex-col items-center justify-center text-center p-6 hero-parallax" style="background-image: linear-gradient(rgba(248, 244, 240, 0.9), rgba(248, 244, 240, 0.9)), url('https://www.transparenttextures.com/patterns/batik-panels.png');">
+        <div class="mb-10 animate-float">
+            <p class="font-serif text-sm tracking-[0.5em] uppercase mb-4 opacity-60">The Wedding of</p>
+            <h1 class="font-handwriting text-7xl md:text-9xl text-gold mb-2">Rafi & Clairine</h1>
+            <div class="w-20 h-[1px] bg-gold mx-auto opacity-40 mt-6"></div>
+        </div>
+        
+        <div class="max-w-md text-sm italic font-serif mb-12 opacity-80 leading-relaxed px-4">
+            "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya."
+        </div>
+
+        <div class="mb-12">
+            <p class="text-xs tracking-[0.2em] uppercase mb-2 opacity-50">Kepada Bapak/Ibu/Saudara/i:</p>
+            <h4 class="font-serif text-2xl font-bold text-dark italic">Tamu Undangan Terhormat</h4>
+        </div>
+
+        <button id="open-button" class="group relative px-10 py-4 overflow-hidden bg-gold rounded-full transition-all hover:bg-gold-dark shadow-xl active:scale-95">
+            <span class="relative z-10 text-white font-bold tracking-[0.3em] flex items-center gap-3">
+                <i data-lucide="mail-open" class="w-5 h-5"></i> BUKA UNDANGAN
+            </span>
+        </button>
+    </div>
+
+    <!-- START: Hero Header -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden hero-parallax" style="background-image: url('https://drive.google.com/thumbnail?id=1gX4kPsOQoe6-SP7ynxKVIVPK6J_gEUE9&sz=w1920')">
+        <div class="absolute inset-0 bg-black/40"></div>
+        <div class="relative z-10 text-center text-white p-6" data-aos="zoom-out" data-aos-duration="3000">
+            <p class="font-serif text-xl md:text-2xl tracking-[0.5em] uppercase mb-6 drop-shadow-lg">Kami Mengundang Anda</p>
+            <h1 class="font-handwriting text-8xl md:text-[11rem] mb-6 drop-shadow-2xl">Rafi & Clairine</h1>
+            <div class="flex items-center justify-center gap-6 mb-8">
+                <div class="w-12 h-[1px] bg-white opacity-60"></div>
+                <p class="font-serif text-3xl md:text-4xl tracking-[0.4em] font-light italic">08 . 05 . 2026</p>
+                <div class="w-12 h-[1px] bg-white opacity-60"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- START: Couple Section -->
+    <section class="py-32 px-6 max-w-6xl mx-auto text-center overflow-hidden relative">
+        <div class="mb-24" data-aos="fade-up">
+            <h2 class="font-serif text-3xl mb-6 tracking-widest uppercase italic text-gold">Assalamu’alaikum Warahmatullahi Wabarakatuh</h2>
+            <p class="max-w-2xl mx-auto opacity-70 leading-relaxed font-serif text-lg">
+                Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah, perkenankanlah kami merangkaikan kasih sayang-Mu dalam pernikahan:
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-24 items-center">
+            <!-- Groom -->
+            <div data-aos="fade-right">
+                <div class="relative inline-block mb-10 group">
+                    <div class="absolute -inset-6 border border-gold/20 rounded-full animate-rotate"></div>
+                    <div class="relative w-80 h-[30rem] rounded-t-full rounded-b-3xl overflow-hidden shadow-2xl border-8 border-white">
+                        <img src="https://drive.google.com/thumbnail?id=18d6JzmqtlwNXNenCX5axTlMLQm_YnRq0&sz=w800" class="w-full h-full object-cover img-zoom-hover" alt="Rafi">
+                    </div>
+                </div>
+                <h3 class="font-handwriting text-6xl text-gold mb-4">Rafi Hafizh Firstiyan</h3>
+                <p class="font-serif italic text-xl opacity-80 leading-relaxed">
+                    Putra Terkasih dari<br>
+                    <span class="font-bold text-dark">Bapak Firstiyan & Ibu Rafi</span>
+                </p>
+            </div>
+
+            <!-- Bride -->
+            <div data-aos="fade-left">
+                <div class="relative inline-block mb-10 group">
+                    <div class="absolute -inset-6 border border-gold/20 rounded-full animate-rotate" style="animation-direction: reverse;"></div>
+                    <div class="relative w-80 h-[30rem] rounded-t-full rounded-b-3xl overflow-hidden shadow-2xl border-8 border-white">
+                        <img src="https://drive.google.com/thumbnail?id=14ne4vjgc1XzFXMXRWmNF0cE5pnyAo-L7&sz=w800" class="w-full h-full object-cover img-zoom-hover" alt="Clairine">
+                    </div>
+                </div>
+                <h3 class="font-handwriting text-6xl text-gold mb-4">Clairine Candrasmurti Lazuardi</h3>
+                <p class="font-serif italic text-xl opacity-80 leading-relaxed">
+                    Putri Terkasih dari<br>
+                    <span class="font-bold text-dark">Bapak Lazuardi & Ibu Clairine</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- START: Love Story -->
+    <section class="py-32 bg-nude/10 border-y border-gold/20 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-6 text-center" data-aos="fade-up">
+            <i data-lucide="heart" class="w-12 h-12 text-gold mx-auto mb-10 animate-pulse"></i>
+            <h2 class="font-serif text-4xl mb-12 tracking-[0.3em] uppercase">Cerita Cinta Kami</h2>
+            <div class="p-12 md:p-20 glass-card rounded-[3rem] shadow-sm italic font-serif text-xl md:text-2xl leading-relaxed opacity-90 border-cultural">
+                "Kami dipertemukan oleh sebuah kebetulan sederhana yang perlahan berubah menjadi cerita yang penuh makna. Dari sapaan kecil dan obrolan singkat, tumbuh rasa nyaman yang membuat kami saling melengkapi hari demi hari. Waktu membawa kami melalui tawa, doa, dan berbagai perjalanan bersama, hingga akhirnya kami memutuskan untuk melangkah ke babak baru dan mengikat janji suci dalam pernikahan."
+            </div>
+        </div>
+    </section>
+
+    <!-- START: Events Section (With Embed Maps) -->
+    <section id="event" class="py-32 px-6 max-w-6xl mx-auto">
+        <div class="text-center mb-20" data-aos="fade-up">
+            <h2 class="font-serif text-5xl mb-4 tracking-widest uppercase">Agenda Acara</h2>
+            <div class="w-24 h-1 bg-gold mx-auto rounded-full opacity-30"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12">
+            <!-- Akad -->
+            <div class="bg-white p-10 rounded-[3rem] shadow-xl border border-nude text-center" data-aos="fade-up">
+                <h3 class="font-serif text-3xl mb-6 text-gold uppercase tracking-widest">Akad Nikah</h3>
+                <div class="space-y-4 mb-8 font-serif">
+                    <p class="text-xl font-bold">Jumat, 08 Mei 2026</p>
+                    <p class="italic">09:00 - 10:40 WIB</p>
+                    <div class="w-12 h-[1px] bg-gold/30 mx-auto my-4"></div>
+                    <p class="font-bold text-lg">Masjid Al-Arif</p>
+                    <p class="text-sm opacity-70">Jl. Cempaka Putih Tengah XVII No.1 3, RT.3/RW.8, Jakarta Pusat</p>
+                </div>
+                <!-- Embed Maps Akad -->
+                <div class="maps-container mb-8">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.581515291404!2d106.8715891745305!3d-6.18678226061327!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f4ea547517c5%3A0xc3f1406825c56886!2sMasjid%20Al-Arif!5e0!3m2!1sid!2sid!4v1714000000000!5m2!1sid!2sid" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <a href="https://maps.app.goo.gl/9Zp6GfP5mC4bQGZ47" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-gold text-white rounded-full font-bold text-xs tracking-widest shadow-md">
+                    <i data-lucide="map-pinned" class="w-4 h-4"></i> BUKA GOOGLE MAPS
+                </a>
+            </div>
+
+            <!-- Resepsi -->
+            <div class="bg-white p-10 rounded-[3rem] shadow-xl border border-nude text-center" data-aos="fade-up" data-aos-delay="200">
+                <h3 class="font-serif text-3xl mb-6 text-gold uppercase tracking-widest">Resepsi</h3>
+                <div class="space-y-4 mb-8 font-serif">
+                    <p class="text-xl font-bold">Jumat, 08 Mei 2026</p>
+                    <p class="italic">10:40 - Selesai WIB</p>
+                    <div class="w-12 h-[1px] bg-gold/30 mx-auto my-4"></div>
+                    <p class="font-bold text-lg">SMAN 77 Jakarta (XI-F2)</p>
+                    <p class="text-sm opacity-70">Jl. Cempaka Putih Tengah XVII No.1, RT.2/RW.8, Jakarta Pusat</p>
+                </div>
+                <!-- Embed Maps Resepsi -->
+                <div class="maps-container mb-8">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.581561216345!2d106.8715891745305!3d-6.186776960613328!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f4ea546958a7%3A0xe5a14d5930058b8f!2sSMA%20Negeri%2077%20Jakarta!5e0!3m2!1sid!2sid!4v1714000000000!5m2!1sid!2sid" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <a href="https://maps.app.goo.gl/W5N3Hq6p3X4X4X4X4" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-gold text-white rounded-full font-bold text-xs tracking-widest shadow-md">
+                    <i data-lucide="map-pinned" class="w-4 h-4"></i> BUKA GOOGLE MAPS
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- START: Gallery -->
+    <section class="py-32 bg-white/50">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="font-serif text-5xl mb-4 italic text-gold">Galeri Momen</h2>
+            <p class="opacity-40 uppercase tracking-[0.4em] text-[10px]">Our Journey of Love</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 px-4 max-w-6xl mx-auto">
+            <div class="overflow-hidden rounded-2xl h-80" data-aos="fade-up"><img src="https://drive.google.com/thumbnail?id=1yTnXLeaja5ix8WSQ_H2iTA2DlQ0_nqhH&sz=w800" class="w-full h-full object-cover img-zoom-hover"></div>
+            <div class="overflow-hidden rounded-2xl h-80" data-aos="fade-up" data-aos-delay="100"><img src="https://drive.google.com/thumbnail?id=1AqOuqg9YZaT5zYSIcX_TEza8XKqjpeNT&sz=w800" class="w-full h-full object-cover img-zoom-hover"></div>
+            <div class="overflow-hidden rounded-2xl h-80" data-aos="fade-up" data-aos-delay="200"><img src="https://drive.google.com/thumbnail?id=1iTCXje0yElqR8NCYcu3SIXjVo1yN0Z5p&sz=w800" class="w-full h-full object-cover img-zoom-hover"></div>
+            <div class="overflow-hidden rounded-2xl h-80" data-aos="fade-up"><img src="https://drive.google.com/thumbnail?id=1obzZnF1b5KYq3Mc4zdznhQ4LfzDrPDzy&sz=w800" class="w-full h-full object-cover img-zoom-hover"></div>
+            <div class="overflow-hidden rounded-2xl h-80" data-aos="fade-up" data-aos-delay="100"><img src="https://drive.google.com/thumbnail?id=1xUFIcezgVYcaRx_B3Rl3HBnH3r-AYNu4&sz=w800" class="w-full h-full object-cover img-zoom-hover"></div>
+            <div class="overflow-hidden rounded-2xl h-80" data-aos="fade-up" data-aos-delay="200"><img src="https://drive.google.com/thumbnail?id=1Q4HrBoYfopNFrcAp9tpKp0eqww1c0f_S&sz=w800" class="w-full h-full object-cover img-zoom-hover"></div>
+        </div>
+    </section>
+
+    <!-- START: RSVP (FIXED FORM INTERACTION) -->
+    <section id="rsvp" class="py-32 px-6 max-w-4xl mx-auto">
+        <div class="bg-white p-12 md:p-20 rounded-[3rem] shadow-2xl border-cultural" data-aos="fade-up">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-5xl mb-6">Konfirmasi Kehadiran</h2>
+                <p class="text-sm font-bold text-gold tracking-[0.4em] uppercase">#merRafikanhidupdenganClairine</p>
+            </div>
+
+            <form id="rsvp-form" class="space-y-8 relative z-50">
+                <input type="text" id="guest-name" required class="w-full bg-transparent border-b-2 border-nude py-4 focus:outline-none focus:border-gold transition-colors text-lg" placeholder="Nama Lengkap">
+                <select id="attendance-status" required class="w-full bg-transparent border-b-2 border-nude py-4 focus:outline-none focus:border-gold text-lg cursor-pointer">
+                    <option value="" disabled selected>Kehadiran</option>
+                    <option value="Hadir">Hadir</option>
+                    <option value="Tidak Hadir">Berhalangan</option>
+                </select>
+                <textarea id="guest-message" rows="3" required class="w-full bg-cream/30 border-2 border-nude rounded-2xl p-6 focus:outline-none focus:border-gold italic" placeholder="Doa & Harapan..."></textarea>
+                <button type="submit" id="submit-btn" class="w-full py-5 bg-gold text-white rounded-full font-bold tracking-[0.3em] hover:bg-gold-dark shadow-xl transition-all active:scale-95 cursor-pointer">KIRIM UCAPAN</button>
+            </form>
+
+            <div id="messages-container" class="mt-20 space-y-6 max-h-[400px] overflow-y-auto pr-4 custom-scrollbar"></div>
+        </div>
+    </section>
+
+    <footer class="py-24 text-center border-t border-gold/10">
+        <h2 class="font-handwriting text-7xl text-gold mb-6">Rafi & Clairine</h2>
+        <p class="font-serif italic opacity-40 uppercase tracking-widest text-[10px]">Terima Kasih Atas Doa Restunya</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        AOS.init({ duration: 1200, once: true });
+
+        const audio = document.getElementById('wedding-audio');
+        const musicToggle = document.getElementById('music-toggle');
+        const musicIcon = document.getElementById('music-icon');
+        const openBtn = document.getElementById('open-button');
+        const cover = document.getElementById('cover');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                audio.pause();
+                musicIcon.classList.remove('animate-spin');
+            } else {
+                audio.play();
+                musicIcon.classList.add('animate-spin');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        musicToggle.addEventListener('click', toggleMusic);
+
+        openBtn.addEventListener('click', () => {
+            document.body.classList.remove('overflow-hidden');
+            cover.classList.add('opened');
+            toggleMusic();
+            // Menghapus elemen cover setelah transisi selesai agar tidak menghalangi klik
+            setTimeout(() => { cover.style.display = 'none'; }, 1300);
+        });
+
+        // Guestbook logic
+        const messagesContainer = document.getElementById('messages-container');
+        const rsvpForm = document.getElementById('rsvp-form');
+        const STORAGE_KEY = 'wedding_rafi_clairine_final_fix_v3';
+
+        function renderMessages() {
+            const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            if (data.length === 0) {
+                messagesContainer.innerHTML = `<div class="text-center opacity-30 italic">Belum ada pesan.</div>`;
+                return;
+            }
+            messagesContainer.innerHTML = data.reverse().map(item => `
+                <div class="p-6 rounded-3xl bg-nude/10 border border-gold/5 transition-all hover:bg-white hover:shadow-md">
+                    <div class="flex justify-between items-center mb-3">
+                        <h4 class="font-bold text-gold">${item.name}</h4>
+                        <span class="text-[9px] bg-gold/10 px-2 py-1 rounded-full text-gold font-bold uppercase">${item.status}</span>
+                    </div>
+                    <p class="text-sm italic opacity-75 leading-relaxed">"${item.message}"</p>
+                </div>
+            `).join('');
+        }
+
+        rsvpForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            const newEntry = {
+                name: document.getElementById('guest-name').value,
+                status: document.getElementById('attendance-status').value,
+                message: document.getElementById('guest-message').value,
+                date: new Date().toISOString()
+            };
+            
+            btn.disabled = true;
+            btn.innerHTML = 'MENGIRIM...';
+
+            setTimeout(() => {
+                const existingData = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                existingData.push(newEntry);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(existingData));
+                rsvpForm.reset();
+                btn.disabled = false;
+                btn.innerHTML = 'KIRIM UCAPAN';
+                renderMessages();
+            }, 600);
+        });
+
+        window.onload = renderMessages;
+    </script>
+</body>
+</html>
